@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title id="t">5-րդ դարի հայ քրիստոնեական երաժշտություն և տաղեր</title>
+<style>
+:root{--m:#7d1d28;--s:#b45309;--g:#9e6b00;--ab:rgba(255,246,222,.45)}
+body[data-l="en"]{--m:#6d28d9;--s:#db2777;--g:#9d174d;--ab:rgba(250,232,255,.46)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Segoe UI,Roboto,sans-serif;color:#141824;line-height:1.65;min-height:100vh;padding:20px 14px 56px;background:#f4f6fb;overflow-x:hidden;transition:opacity .25s}
+.bg-mesh{position:fixed;inset:-25%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 20% 25%,rgba(239,68,68,.42),transparent 42%),radial-gradient(circle at 80% 20%,rgba(34,197,94,.38),transparent 44%),radial-gradient(circle at 75% 80%,rgba(59,130,246,.42),transparent 45%),radial-gradient(circle at 25% 80%,rgba(234,179,8,.42),transparent 44%),radial-gradient(circle at 50% 50%,rgba(168,85,247,.35),transparent 50%);filter:blur(36px);animation:mix 14s ease-in-out infinite alternate}
+@keyframes mix{0%{transform:translate(0,0) rotate(0deg) scale(1)}50%{transform:translate(3%,-2%) rotate(6deg) scale(1.05)}100%{transform:translate(-3%,3%) rotate(-5deg) scale(1.03)}}
+.wrap{max-width:820px;margin:0 auto}
+.glass{background:rgba(255,255,255,.34);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);border:1px solid rgba(255,255,255,.68);box-shadow:0 14px 36px rgba(15,23,42,.14),inset 0 1px 1px rgba(255,255,255,.85)}
+.bar,.hdr,.card,.ft{border-radius:22px;padding:18px;margin-bottom:16px}
+.bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 16px}
+.sw{display:inline-flex;gap:6px;padding:4px;border-radius:999px;background:rgba(255,255,255,.45)}
+.btn{border:0;background:0;padding:6px 13px;border-radius:999px;font-weight:700;cursor:pointer;color:#141824;transition:.25s}
+.btn.on{background:linear-gradient(135deg,var(--m),var(--s));color:#fff}
+.hdr{text-align:center;padding:26px 20px}
+.hdr h1{font-size:1.6rem;margin:8px 0}
+.pill,.badge,.tag,.yt{display:inline-block;border-radius:999px;font-weight:700;transition:.35s}
+.pill{font-size:.76rem;padding:5px 12px;background:rgba(255,255,255,.65);color:var(--m)}
+.badge{font-size:.78rem;padding:4px 11px;background:linear-gradient(135deg,var(--m),var(--s));color:#fff;margin-bottom:10px}
+.card h2{font-size:1.08rem;margin-bottom:12px}
+.ans{background:var(--ab);border:1px solid rgba(255,255,255,.7);border-radius:16px;padding:12px 14px;margin-bottom:12px;transition:.35s}
+.tag{font-size:.74rem;padding:2px 9px;background:rgba(255,255,255,.78);color:var(--g);margin-bottom:4px}
+.ans p{font-weight:700;color:var(--m);transition:.35s}
+.exp-t{font-size:.9rem;font-weight:700;margin-bottom:4px}
+.exp-b{font-size:.95rem;color:rgba(20,24,36,.86)}
+.yt{margin-top:12px;padding:9px 15px;text-decoration:none;font-size:.88rem;color:#fff;background:linear-gradient(135deg,var(--m),var(--s))}
+.ft{text-align:center;font-size:.9rem}
+.cp{margin-top:6px;font-weight:700;color:var(--m)}
+body.fade .stage{opacity:0;transform:translateY(8px)}
+.stage{transition:opacity .26s,transform .26s}
+@media(prefers-reduced-motion:reduce){.bg-mesh,.stage{animation:none!important;transition:none!important}}
+@media(max-width:600px){.hdr h1{font-size:1.32rem}.card{padding:15px}}
+</style>
+</head>
+<body data-l="hy">
+<div class="bg-mesh"></div>
+<div class="wrap">
+  <div class="bar glass">
+    <span id="ll">Լեզու / Language</span>
+    <div class="sw">
+      <button type="button" class="btn on" data-lang="hy">ՀԱՅ</button>
+      <button type="button" class="btn" data-lang="en">ENG</button>
+    </div>
+  </div>
+  <div class="stage" id="st">
+    <header class="hdr glass">
+      <span class="pill" id="pl"></span>
+      <h1 id="h1"></h1>
+      <p id="sub"></p>
+    </header>
+    <main id="list"></main>
+    <footer class="ft glass">
+      <div id="fn"></div>
+      <div class="cp" id="cp"></div>
+    </footer>
+  </div>
+</div>
+<script>
+const D={
+hy:{t:"5-րդ դարի հայ քրիստոնեական երաժշտություն և տաղեր",ll:"Լեզու / Language",pl:"Հայ հոգևոր երաժշտության պատմություն",h1:"5-րդ դարի հայ քրիստոնեական երաժշտություն և տաղեր — Պատասխաններ",sub:"10 կարևոր հարցերի ճիշտ և ընդարձակ պատասխանները՝ առաջին շարականների, կցուրդների և տաղերի մասին։",q:"Հարց",ok:"Ճիշտ պատասխան",ex:"Ընդարձակ բացատրություն",yt:"▶ Լսել «Տաղ Հարության» (YouTube)",fn:"5-րդ դարի հայ քրիստոնեական երաժշտություն և տաղեր • iOS Glass",cp:"Այս կայքը ստեղծվել է Հովհաննիսյան Արսենի կողմից 2026 թվականին։ Բոլոր հեղինակային իրավունքները պահպանված են։",
+qa:[
+["405 թվականին գրերի գյուտից հետո հայերենով երգվող առաջին հոգևոր երգերը կոչվեցին «կցուրդներ»։ Ինչո՞ւ էին դրանք հենց այդպես անվանում։","Որովհետև դրանք կցվում էին Աստվածաշնչի սաղմոսներին։","«Կցուրդ» բառը ծագում է «կցել» բայից։ Գրերի գյուտից հետո ստեղծված առաջին հայերեն հոգևոր երգերը կցվում էին սաղմոսներին որպես կարճ մեկնաբանություն կամ փառաբանություն, որոնցից էլ հետագայում զարգացան շարականները։"],
+["Եթե 5-րդ դարում մտնեիր հայկական եկեղեցի, ինչպիսի՞ երգեցողություն կլսեիր։","Միաձայն (մոնոդիկ) երգեցողություն՝ առանց որևէ երաժշտական գործիքի։","Վաղ քրիստոնեական Հայաստանում եկեղեցական երաժշտությունը մոնոդիկ էր և կատարվում էր միայն մարդկային ձայնով՝ առանց գործիքային նվագակցության։"],
+["Ովքե՞ր դարձան հայ հոգևոր երաժշտության «առաջին կոմպոզիտորները» 5-րդ դարում՝ հեղինակելով առաջին շարականները։","Մեսրոպ Մաշտոցը և Սահակ Պարթևը։","Մեսրոպ Մաշտոցն ու Սահակ Պարթևը ստեղծեցին հայոց այբուբենն ու թարգմանեցին Աստվածաշունչը, ինչպես նաև հեղինակեցին առաջին հայալեզու շարականներն ու ձևավորեցին ծիսական երգեցողության հիմքերը։"],
+["Հայ հոգևոր երաժշտության մեջ Մեսրոպ Մաշտոցին ավանդաբար վերագրվում են հատկապես ո՞ր տեսակի երգերը։","Ապաշխարության երգերը։","Մաշտոցի անվան հետ կապվում են խորը աղոթական ու զղջման տրամադրությամբ առանձնացող Ապաշխարության շարականները։"],
+["Ի՞նչ թեմայով հոգևոր երգեր է հեղինակել Սահակ Պարթևը 5-րդ դարում։","Ավագ շաբաթվա (Չարչարանաց) երգերը։","Սահակ Պարթևին ավանդաբար վերագրվում են Ավագ շաբաթվա՝ Քրիստոսի չարչարանքներին, խաչելությանն ու Հարությանը նվիրված շարականները։"],
+["Ինչո՞վ է հոգևոր «տաղը» տարբերվում 5-րդ դարում սկզբնավորված «շարականից»։","Շարականը խիստ կանոնական ծիսական երգ է, իսկ տաղը՝ ավելի ազատ ու քնարական հոգևոր երգ։","Շարականները ծիսական խիստ կարգ ունեն, իսկ տաղերը (որոնք հետագայում փայլեցին նաև Գրիգոր Նարեկացու մոտ) ավելի ազատ են կառուցվածքով, քնարական են և հաճախ կատարվում են մենակատարի կողմից։",1],
+["Հայ հոգևոր երաժշտության մեջ 5-րդ դարից սկսած ձևավորվեց հատուկ երաժշտական-լադային համակարգ։ Քանի՞ «ձայնից» (լադից) է այն բաղկացած։","8 ձայնից (Ութձայնի համակարգ)։","Ութձայնի (օկտոիխոսի) համակարգն ունի 4 հիմնական և 4 կողմնային ձայն՝ շարականները ըստ եղանակի ու օրացույցի դասակարգելու համար։"],
+["Ո՞ր գրքում են հավաքվել ու մեզ հասել 5-րդ դարից սկսած հայ եկեղեցու հոգևոր երգերը։","Շարակնոցում։","«Շարակնոցը» հայ եկեղեցու շարականների պաշտոնական ժողովածուն է, որը դարեր շարունակ համալրվել է հայ հեղինակների ստեղծագործություններով։"],
+["Մինչև 5-րդ դարը (մինչև գրերի գյուտը) ո՞ր լեզուներով էին կատարվում քրիստոնեական պատարագներն ու երգերը Հայաստանում։","Հունարեն և ասորերեն։","Մինչև 405 թ. գրերի գյուտը եկեղեցիներում Սուրբ Գիրքն ու երգերը հնչում էին հունարեն և ասորերեն՝ ժողովրդին բանավոր թարգմանությամբ։"],
+["Ինչպե՞ս է կոչվում առանց գործիքային նվագակցության կատարվող եկեղեցական երգեցողությունը, որը բնորոշ էր 5-րդ դարի հայ երաժշտությանը։","Ա կապելլա (A cappella)։","«Ա կապելլա» նշանակում է «եկեղեցական ոճով»՝ առանց գործիքային նվագակցության վոկալ երգեցողություն, որը պահպանել է երգեցողության մաքրությունը։"]
+]},
+en:{t:"5th-Century Armenian Christian Music and Taghs",ll:"Լեզու / Language",pl:"History of Armenian Sacred Music",h1:"5th-Century Armenian Christian Music and Taghs — Answers",sub:"10 key questions and detailed answers on early sharakans, ktsurds, and taghs.",q:"Question",ok:"Correct Answer",ex:"Detailed Explanation",yt:"▶ Listen to \"Tagh Harutyan\" (YouTube)",fn:"5th-Century Armenian Christian Music and Taghs • iOS Glass",cp:"This website was created by Arsen Hovhannisyan in 2026. All copyrights reserved.",
+qa:[
+["After the invention of the alphabet in 405 AD, the first sacred songs sung in Armenian were called \"ktsurds.\" Why were they given that name?","Because they were attached to biblical psalms.","\"Ktsurd\" comes from the verb meaning \"to attach\": early Armenian chants were attached to psalms as short commentaries or praises, later evolving into sharakans."],
+["If you entered an Armenian church in the 5th century, what kind of singing would you hear?","Monophonic (single-voice) singing with no musical instruments.","Early Christian church singing in Armenia was monophonic and vocal-only with no instrumental accompaniment."],
+["Who became the \"first composers\" of Armenian sacred music in the 5th century by authoring the earliest sharakans?","Mesrop Mashtots and Sahak Partev.","Mesrop Mashtots and Sahak Partev created the script and Bible translation while laying the foundations of Armenian sacred music and early sharakans."],
+["Which type of sacred hymns in Armenian tradition is especially attributed to Mesrop Mashtots?","Hymns of repentance.","Mesrop Mashtots is traditionally associated with deeply prayerful and penitential hymns of repentance."],
+["What theme characterizes the sacred hymns composed by Sahak Partev in the 5th century?","Hymns of Holy Week (the Passion).","Sahak Partev is traditionally credited with Holy Week sharakans on Christ's passion, crucifixion, and resurrection."],
+["How does a sacred \"tagh\" differ from a \"sharakan\" originating in the 5th century?","A sharakan is a strictly canonical liturgical hymn, while a tagh is a freer, more lyrical sacred song.","Sharakans follow strict liturgical placement, whereas taghs (including works by Grigor Narekatsi) are freer in form, more lyrical, and often solo.",1],
+["How many \"modes\" (dzayns) make up the special musical-modal system that began forming in Armenian sacred music in the 5th century?","8 modes (the Octoechos / Uthtdzayn system).","The eight-mode system uses 4 primary and 4 side modes to organize chants by melodic character and liturgical calendar."],
+["In which book were the sacred hymns of the Armenian Church collected and preserved starting from the 5th century?","In the Sharaknots.","The \"Sharaknots\" is the official collection of Armenian Church sharakans compiled and expanded over centuries."],
+["In which languages were Christian liturgies and hymns performed in Armenia before the 5th century (prior to the invention of the script)?","Greek and Syriac.","Before the 405 AD alphabet, church readings and chants used Greek and Syriac with oral translation for the congregation."],
+["What is the term for unaccompanied church singing that characterized 5th-century Armenian music?","A cappella.","\"A cappella\" literally means \"in the church style\" — vocal singing without instrumental accompaniment."]
+]}
+};
+const Y="http://www.youtube.com/watch?v=CgiAL5h_oYM";
+let cur="hy",tm=null;
+const $=id=>document.getElementById(id);
+function draw(l){
+  const o=D[l]||D.hy; document.documentElement.lang=l; document.body.dataset.l=l;
+  $("t").textContent=o.t; $("ll").textContent=o.ll; $("pl").textContent=o.pl;
+  $("h1").textContent=o.h1; $("sub").textContent=o.sub; $("fn").textContent=o.fn; $("cp").textContent=o.cp;
+  document.querySelectorAll(".btn").forEach(b=>b.classList.toggle("on",b.dataset.lang===l));
+  const box=$("list"); box.textContent="";
+  o.qa.forEach((x,i)=>{
+    const c=document.createElement("article"); c.className="card glass";
+    c.innerHTML=`<span class="badge">${o.q} ${i+1}</span><h2></h2><div class="ans"><span class="tag">${o.ok}</span><p></p></div><div class="exp-t">${o.ex}</div><p class="exp-b"></p>`;
+    c.querySelector("h2").textContent=x[0];
+    c.querySelector(".ans p").textContent=x[1];
+    c.querySelector(".exp-b").textContent=x[2];
+    if(x[3]){const a=document.createElement("a");a.className="yt";a.href=Y;a.target="_blank";a.rel="noopener noreferrer";a.textContent=o.yt;c.appendChild(a);}
+    box.appendChild(c);
+  });
+}
+function go(l){
+  if(!D[l]||l===cur)return; cur=l; clearTimeout(tm);
+  document.body.classList.add("fade");
+  tm=setTimeout(()=>{draw(l);requestAnimationFrame(()=>document.body.classList.remove("fade"));},150);
+}
+document.querySelectorAll(".btn").forEach(b=>b.addEventListener("click",()=>go(b.dataset.lang)));
+draw("hy");
+</script>
+</body>
+</html>
