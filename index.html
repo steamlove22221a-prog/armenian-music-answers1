@@ -6,14 +6,16 @@
   <title>5-րդ դարի հայ քրիստոնեական երաժշտություն և տաղեր — Պատասխաններ</title>
   <style>
     :root {
-      --bg-parchment: #faf6ef;
-      --card-bg: #fffdf9;
-      --burgundy: #7a1c1c;
-      --gold: #c59b27;
-      --gold-soft: #f7efe0;
-      --border-soft: #e6dcc8;
-      --text-main: #2c221e;
-      --text-muted: #65574e;
+      --glass-bg: rgba(255, 255, 255, 0.22);
+      --glass-bg-strong: rgba(255, 255, 255, 0.32);
+      --glass-answer: rgba(255, 248, 225, 0.28);
+      --glass-border: rgba(255, 255, 255, 0.55);
+      --glass-highlight: inset 0 1px 1px rgba(255, 255, 255, 0.75), inset 0 -1px 1px rgba(255, 255, 255, 0.15);
+      --shadow-glass: 0 18px 45px rgba(15, 23, 42, 0.22);
+      --text-primary: #141824;
+      --text-secondary: rgba(20, 24, 36, 0.82);
+      --accent-wine: #7d1d28;
+      --accent-gold: #b8860b;
     }
 
     * {
@@ -23,12 +25,18 @@
     }
 
     body {
-      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-      background-color: var(--bg-parchment);
-      color: var(--text-main);
-      line-height: 1.7;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      color: var(--text-primary);
+      line-height: 1.65;
       min-height: 100vh;
-      padding: 28px 16px 56px;
+      padding: 28px 16px 64px;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(255, 190, 11, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 88% 12%, rgba(168, 85, 247, 0.5) 0%, transparent 48%),
+        radial-gradient(circle at 82% 82%, rgba(56, 189, 248, 0.52) 0%, transparent 48%),
+        radial-gradient(circle at 20% 85%, rgba(244, 63, 94, 0.42) 0%, transparent 46%),
+        linear-gradient(145deg, #e9eef8 0%, #f5efe6 50%, #e4ecf9 100%);
+      background-attachment: fixed;
     }
 
     .container {
@@ -37,333 +45,294 @@
       margin: 0 auto;
     }
 
-    .page-header {
-      background-color: var(--card-bg);
-      border: 1px solid var(--border-soft);
-      border-top: 5px solid var(--burgundy);
-      border-radius: 18px;
-      padding: 34px 26px 30px;
-      text-align: center;
-      box-shadow: 0 8px 24px rgba(122, 28, 28, 0.06);
-      margin-bottom: 28px;
+    .glass-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(26px) saturate(180%);
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-glass), var(--glass-highlight);
     }
 
-    .header-subtitle {
+    .page-header {
+      border-radius: 28px;
+      padding: 32px 24px 28px;
+      text-align: center;
+      margin-bottom: 24px;
+      background: var(--glass-bg-strong);
+    }
+
+    .header-pill {
       display: inline-block;
-      font-size: 0.85rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 10px;
+      color: var(--accent-wine);
+      background: rgba(255, 255, 255, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      margin-bottom: 12px;
     }
 
     .page-header h1 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.85rem;
-      color: var(--burgundy);
-      line-height: 1.35;
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      color: var(--text-primary);
       margin-bottom: 12px;
     }
 
     .page-header p {
-      color: var(--text-muted);
-      font-size: 1rem;
+      font-size: 0.98rem;
+      color: var(--text-secondary);
       max-width: 650px;
       margin: 0 auto;
-    }
-
-    .ornament-divider {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      margin: 18px auto 14px;
-      max-width: 300px;
-    }
-
-    .ornament-line {
-      flex: 1;
-      height: 1.5px;
-      background-color: var(--gold);
-      opacity: 0.65;
-    }
-
-    .ornament-diamond {
-      width: 10px;
-      height: 10px;
-      background-color: var(--burgundy);
-      border: 2px solid var(--gold);
-      transform: rotate(45deg);
     }
 
     .answers-list {
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 18px;
     }
 
     .answer-card {
-      background-color: var(--card-bg);
-      border: 1px solid var(--border-soft);
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: 0 4px 16px rgba(44, 34, 30, 0.045);
+      border-radius: 24px;
+      padding: 22px;
+      transition: transform 0.22s ease, background 0.22s ease;
     }
 
-    .question-meta {
-      margin-bottom: 10px;
+    .answer-card:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.28);
     }
 
-    .question-number {
-      display: inline-block;
-      background-color: var(--burgundy);
-      color: #ffffff;
-      font-size: 0.85rem;
-      font-weight: 700;
+    .question-badge {
+      display: inline-flex;
+      align-items: center;
       padding: 4px 12px;
       border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(135deg, rgba(125, 29, 40, 0.88), rgba(180, 83, 9, 0.85));
+      box-shadow: 0 4px 12px rgba(125, 29, 40, 0.22);
+      margin-bottom: 12px;
     }
 
     .question-title {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 700;
-      color: var(--burgundy);
-      line-height: 1.5;
+      line-height: 1.45;
+      color: var(--text-primary);
       margin-bottom: 14px;
     }
 
-    .correct-answer-box {
-      background-color: var(--gold-soft);
-      border: 1px solid rgba(197, 155, 39, 0.5);
-      border-left: 4px solid var(--gold);
-      border-radius: 12px;
+    .glass-answer-box {
+      background: var(--glass-answer);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.8);
+      border-radius: 18px;
       padding: 14px 16px;
       margin-bottom: 14px;
     }
 
-    .correct-badge {
+    .answer-tag {
       display: inline-block;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       font-weight: 700;
-      color: var(--burgundy);
-      background-color: #ffffff;
-      border: 1px solid var(--gold);
+      color: var(--accent-gold);
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.8);
       border-radius: 999px;
       padding: 2px 10px;
       margin-bottom: 6px;
     }
 
-    .correct-answer-text {
-      font-size: 1.02rem;
-      font-weight: 600;
-      color: var(--text-main);
-      line-height: 1.55;
+    .answer-main {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent-wine);
+      line-height: 1.5;
     }
 
-    .explanation-label {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 0.96rem;
+    .explanation-title {
+      font-size: 0.92rem;
       font-weight: 700;
-      color: var(--burgundy);
+      color: var(--text-primary);
       margin-bottom: 6px;
     }
 
-    .explanation-text {
-      font-size: 0.97rem;
-      color: var(--text-main);
-      line-height: 1.75;
+    .explanation-body {
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+      line-height: 1.72;
     }
 
     .page-footer {
-      margin-top: 36px;
-      padding: 20px 16px;
+      margin-top: 28px;
+      border-radius: 22px;
+      padding: 18px 20px;
       text-align: center;
-      border-top: 1px solid var(--border-soft);
-      color: var(--text-muted);
-      font-size: 0.92rem;
-    }
-
-    .page-footer strong {
-      color: var(--burgundy);
-      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
     }
 
     @media (max-width: 600px) {
       body {
-        padding: 16px 12px 40px;
+        padding: 16px 12px 44px;
       }
 
       .page-header {
+        border-radius: 24px;
         padding: 24px 18px 22px;
       }
 
       .page-header h1 {
-        font-size: 1.45rem;
+        font-size: 1.42rem;
       }
 
       .answer-card {
+        border-radius: 20px;
         padding: 18px 16px;
       }
 
       .question-title {
-        font-size: 1.05rem;
+        font-size: 1.03rem;
       }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <header class="page-header">
-      <span class="header-subtitle">Հայ հոգևոր երաժշտության պատմություն</span>
+    <header class="page-header glass-panel">
+      <span class="header-pill">Հայ հոգևոր երաժշտության պատմություն</span>
       <h1>5-րդ դարի հայ քրիստոնեական երաժշտություն և տաղեր — Պատասխաններ</h1>
-      <div class="ornament-divider" aria-hidden="true">
-        <span class="ornament-line"></span>
-        <span class="ornament-diamond"></span>
-        <span class="ornament-line"></span>
-      </div>
       <p>
         Այս էջում հավաքված են 5-րդ դարի հայ քրիստոնեական երաժշտության, առաջին շարականների, կցուրդների և տաղերի վերաբերյալ 10 կարևոր հարցերի ճիշտ և ընդարձակ պատասխանները։
       </p>
     </header>
 
     <main class="answers-list">
-      <article class="answer-card">
-        <div class="question-meta"><span class="question-number">Հարց 1</span></div>
+      <article class="answer-card glass-panel">
+        <span class="question-badge">Հարց 1</span>
         <h2 class="question-title">405 թվականին գրերի գյուտից հետո հայերենով երգվող առաջին հոգևոր երգերը կոչվեցին «կցուրդներ»։ Ինչո՞ւ էին դրանք հենց այդպես անվանում։</h2>
-        <div class="correct-answer-box">
-          <span class="correct-badge">Ճիշտ պատասխան</span>
-          <p class="correct-answer-text">Որովհետև դրանք կցվում էին Աստվածաշնչի սաղմոսներին։</p>
+        <div class="glass-answer-box">
+          <span class="answer-tag">Ճիշտ պատասխան</span>
+          <p class="answer-main">Որովհետև դրանք կցվում էին Աստվածաշնչի սաղմոսներին։</p>
         </div>
-        <div>
-          <h3 class="explanation-label">Ընդարձակ բացատրություն</h3>
-          <p class="explanation-text">«Կցուրդ» բառը ծագում է «կցել» բայից։ 5-րդ դարում՝ հայոց գրերի գյուտից անմիջապես հետո, առաջին հայերեն հոգևոր երգերը ստեղծվում էին որպես սաղմոսներին կցվող կարճ բանաստեղծական-երաժշտական մեկնաբանություններ կամ եզրափակիչ փառաբանություններ։ Հետագայում հենց այս կցուրդներից զարգացան շարականները։</p>
-        </div>
+        <h3 class="explanation-title">Ընդարձակ բացատրություն</h3>
+        <p class="explanation-body">«Կցուրդ» բառը ծագում է «կցել» բայից։ 5-րդ դարում՝ հայոց գրերի գյուտից անմիջապես հետո, առաջին հայերեն հոգևոր երգերը ստեղծվում էին որպես սաղմոսներին կցվող կարճ բանաստեղծական-երաժշտական մեկնաբանություններ կամ եզրափակիչ փառաբանություններ։ Հետագայում հենց այս կցուրդներից զարգացան շարականները։</p>
       </article>
 
-      <article class="answer-card">
-        <div class="question-meta"><span class="question-number">Հարց 2</span></div>
+      <article class="answer-card glass-panel">
+        <span class="question-badge">Հարց 2</span>
         <h2 class="question-title">Եթե 5-րդ դարում մտնեիր հայկական եկեղեցի, ինչպիսի՞ երգեցողություն կլսեիր։</h2>
-        <div class="correct-answer-box">
-          <span class="correct-badge">Ճիշտ պատասխան</span>
-          <p class="correct-answer-text">Միաձայն (մոնոդիկ) երգեցողություն՝ առանց որևէ երաժշտական գործիքի։</p>
+        <div class="glass-answer-box">
+          <span class="answer-tag">Ճիշտ պատասխան</span>
+          <p class="answer-main">Միաձայն (մոնոդիկ) երգեցողություն՝ առանց որևէ երաժշտական գործիքի։</p>
         </div>
-        <div>
-          <h3 class="explanation-label">Ընդարձակ բացատրություն</h3>
-          <p class="explanation-text">Վաղ քրիստոնեական Հայաստանում եկեղեցական երաժշտությունը խիստ միաձայն էր (մոնոդիկ) և կատարվում էր միայն մարդկային ձայնով՝ առանց գործիքների։ Եկեղեցու հայրերը համարում էին, որ ամենամաքուր և Աստծուն ամենահաճելի «երաժշտական գործիքը» հենց մարդու հոգուց բխող ձայնն է։</p>
-        </div>
+        <h3 class="explanation-title">Ընդարձակ բացատրություն</h3>
+        <p class="explanation-body">Վաղ քրիստոնեական Հայաստանում եկեղեցական երաժշտությունը խիստ միաձայն էր (մոնոդիկ) և կատարվում էր միայն մարդկային ձայնով՝ առանց գործիքների։ Եկեղեցու հայրերը համարում էին, որ ամենամաքուր և Աստծուն ամենահաճելի «երաժշտական գործիքը» հենց մարդու հոգուց բխող ձայնն է։</p>
       </article>
 
-      <article class="answer-card">
-        <div class="question-meta"><span class="question-number">Հարց 3</span></div>
+      <article class="answer-card glass-panel">
+        <span class="question-badge">Հարց 3</span>
         <h2 class="question-title">Ովքե՞ր դարձան հայ հոգևոր երաժշտության «առաջին կոմպոզիտորները» 5-րդ դարում՝ հեղինակելով առաջին շարականները։</h2>
-        <div class="correct-answer-box">
-          <span class="correct-badge">Ճիշտ պատասխան</span>
-          <p class="correct-answer-text">Մեսրոպ Մաշտոցը և Սահակ Պարթևը։</p>
+        <div class="glass-answer-box">
+          <span class="answer-tag">Ճիշտ պատասխան</span>
+          <p class="answer-main">Մեսրոպ Մաշտոցը և Սահակ Պարթևը։</p>
         </div>
-        <div>
-          <h3 class="explanation-label">Ընդարձակ բացատրություն</h3>
-          <p class="explanation-text">Մեսրոպ Մաշտոցն ու կաթողիկոս Սահակ Պարթևը ոչ միայն ստեղծեցին հայոց այբուբենն ու թարգմանեցին Աստվածաշունչը, այլև դրեցին հայ ազգային հոգևոր երաժշտության հիմքերը։ Նրանք հեղինակեցին առաջին հայալեզու շարականներն ու սահմանեցին եկեղեցական արարողությունների երաժշտական կարգը։</p>
-        </div>
+        <h3 class="explanation-title">Ընդարձակ բացատրություն</h3>
+        <p class="explanation-body">Մեսրոպ Մաշտոցն ու կաթողիկոս Սահակ Պարթևը ոչ միայն ստեղծեցին հայոց այբուբենն ու թարգմանեցին Աստվածաշունչը, այլև դրեցին հայ ազգային հոգևոր երաժշտության հիմքերը։ Նրանք հեղինակեցին առաջին հայալեզու շարականներն ու սահմանեցին եկեղեցական արարողությունների երաժշտական կարգը։</p>
       </article>
 
-      <article class="answer-card">
-        <div class="question-meta"><span class="question-number">Հարց 4</span></div>
+      <article class="answer-card glass-panel">
+        <span class="question-badge">Հարց 4</span>
         <h2 class="question-title">Հայ հոգևոր երաժշտության մեջ Մեսրոպ Մաշտոցին ավանդաբար վերագրվում են հատկապես ո՞ր տեսակի երգերը։</h2>
-        <div class="correct-answer-box">
-          <span class="correct-badge">Ճիշտ պատասխան</span>
-          <p class="correct-answer-text">Ապաշխարության երգերը։</p>
+        <div class="glass-answer-box">
+          <span class="answer-tag">Ճիշտ պատասխան</span>
+          <p class="answer-main">Ապաշխարության երգերը։</p>
         </div>
-        <div>
-          <h3 class="explanation-label">Ընդարձակ բացատրություն</h3>
-          <p class="explanation-text">Մեսրոպ Մաշտոցի անվան հետ են կապվում խորը հուզականությամբ և աղոթական տրամադրությամբ առանձնացող Ապաշխարության շարականները (օրինակ՝ «Ողորմեա ինձ, Աստուած», «Անկանիմ առաջի Քո»)։ Դրանք արտահայտում են մարդու խոնարհությունն ու հոգևոր մաքրման ձգտումը Աստծո առջև։</p>
-        </div>
+        <h3 class="explanation-title">Ընդարձակ բացատրություն</h3>
+        <p class="explanation-body">Մեսրոպ Մաշտոցի անվան հետ են կապվում խորը հուզականությամբ և աղոթական տրամադրությամբ առանձնացող Ապաշխարության շարականները (օրինակ՝ «Ողորմեա ինձ, Աստուած», «Անկանիմ առաջի Քո»)։ Դրանք արտահայտում են մարդու խոնարհությունն ու հոգևոր մաքրման ձգտումը Աստծո առջև։</p>
       </article>
 
-      <article class="answer-card">
-        <div class="question-meta"><span class="question-number">Հարց 5</span></div>
+      <article class="answer-card glass-panel">
+        <span class="question-badge">Հարց 5</span>
         <h2 class="question-title">Ի՞նչ թեմայով հոգևոր երգեր է հեղինակել Սահակ Պարթևը 5-րդ դարում։</h2>
-        <div class="correct-answer-box">
-          <span class="correct-badge">Ճիշտ պատասխան</span>
-          <p class="correct-answer-text">Ավագ շաբաթվա (Չարչարանաց) երգերը։</p>
+        <div class="glass-answer-box">
+          <span class="answer-tag">Ճիշտ պատասխան</span>
+          <p class="answer-main">Ավագ շաբաթվա (Չարչարանաց) երգերը։</p>
         </div>
-        <div>
-          <h3 class="explanation-label">Ընդարձակ բացատրություն</h3>
-          <p class="explanation-text">Սահակ Պարթևին ավանդաբար վերագրվում են Ավագ շաբաթվա՝ Քրիստոսի չարչարանքներին, խաչելությանն ու Հարությանը նվիրված շարականները։ Այս երգերը բացառիկ դրամատիզմով և վեհությամբ են ներկայացնում քրիստոնեական ամենակարևոր խորհուրդները։</p>
-        </div>
+        <h3 class="explanation-title">Ընդարձակ բացատրություն</h3>
+        <p class="explanation-body">Սահակ Պարթևին ավանդաբար վերագրվում են Ավագ շաբաթվա՝ Քրիստոսի չարչարանքներին, խաչելությանն ու Հարությանը նվիրված շարականները։ Այս երգերը բացառիկ դրամատիզմով և վեհությամբ են ներկայացնում քրիստոնեական ամենակարևոր խորհուրդները։</p>
       </article>
 
-      <article class="answer-card">
-        <div class="question-meta"><span class="question-number">Հարց 6</span></div>
+      <article class="answer-card glass-panel">
+        <span class="question-badge">Հարց 6</span>
         <h2 class="question-title">Ինչո՞վ է հոգևոր «տաղը» տարբերվում 5-րդ դարում սկզբնավորված «շարականից»։</h2>
-        <div class="correct-answer-box">
-          <span class="correct-badge">Ճիշտ պատասխան</span>
-          <p class="correct-answer-text">Շարականը խիստ կանոնական ծիսական երգ է, իսկ տաղը՝ ավելի ազատ ու քնարական հոգևոր երգ։</p>
+        <div class="glass-answer-box">
+          <span class="answer-tag">Ճիշտ պատասխան</span>
+          <p class="answer-main">Շարականը խիստ կանոնական ծիսական երգ է, իսկ տաղը՝ ավելի ազատ ու քնարական հոգևոր երգ։</p>
         </div>
-        <div>
-          <h3 class="explanation-label">Ընդարձակ բացատրություն</h3>
-          <p class="explanation-text">Շարականներն ունեն խիստ ծիսական նշանակություն և կատարվում են եկեղեցական արարողությունների հստակ պահերին։ Իսկ տաղերը, որոնք առավելապես ծաղկեցին հաջորդ դարերում (հատկապես Գրիգոր Նարեկացու շնորհիվ), ավելի ազատ են իրենց կառուցվածքով, ունեն վառ քնարականություն, մեղեդային հարուստ զարդարանքներ և հաճախ կատարվում են մենակատարի կողմից։</p>
-        </div>
+        <h3 class="explanation-title">Ընդարձակ բացատրություն</h3>
+        <p class="explanation-body">Շարականներն ունեն խիստ ծիսական նշանակություն և կատարվում են եկեղեցական արարողությունների հստակ պահերին։ Իսկ տաղերը, որոնք առավելապես ծաղկեցին հաջորդ դարերում (հատկապես Գրիգոր Նարեկացու շնորհիվ), ավելի ազատ են իրենց կառուցվածքով, ունեն վառ քնարականություն, մեղեդային հարուստ զարդարանքներ և հաճախ կատարվում են մենակատարի կողմից։</p>
       </article>
 
-      <article class="answer-card">
-        <div class="question-meta"><span class="question-number">Հարց 7</span></div>
+      <article class="answer-card glass-panel">
+        <span class="question-badge">Հարց 7</span>
         <h2 class="question-title">Հայ հոգևոր երաժշտության մեջ 5-րդ դարից սկսած ձևավորվեց հատուկ երաժշտական-լադային համակարգ։ Քանի՞ «ձայնից» (լադից) է այն բաղկացած։</h2>
-        <div class="correct-answer-box">
-          <span class="correct-badge">Ճիշտ պատասխան</span>
-          <p class="correct-answer-text">8 ձայնից (Ութձայնի համակարգ)։</p>
+        <div class="glass-answer-box">
+          <span class="answer-tag">Ճիշտ պատասխան</span>
+          <p class="answer-main">8 ձայնից (Ութձայնի համակարգ)։</p>
         </div>
-        <div>
-          <h3 class="explanation-label">Ընդարձակ բացատրություն</h3>
-          <p class="explanation-text">Հայ եկեղեցական երաժշտությունը կառուցված է Ութձայնի (օկտոիխոսի) համակարգի վրա՝ 4 հիմնական ձայն և 4 կողմնային (կողմ) ձայն։ Այս համակարգը, որի հիմքերը դրվեցին դեռ 5-րդ դարում, թույլ էր տալիս շարականները դասակարգել ըստ մեղեդային տրամադրության և կիրառել եկեղեցական օրացույցի տարբեր օրերին։</p>
-        </div>
+        <h3 class="explanation-title">Ընդարձակ բացատրություն</h3>
+        <p class="explanation-body">Հայ եկեղեցական երաժշտությունը կառուցված է Ութձայնի (օկտոիխոսի) համակարգի վրա՝ 4 հիմնական ձայն և 4 կողմնային (կողմ) ձայն։ Այս համակարգը, որի հիմքերը դրվեցին դեռ 5-րդ դարում, թույլ էր տալիս շարականները դասակարգել ըստ մեղեդային տրամադրության և կիրառել եկեղեցական օրացույցի տարբեր օրերին։</p>
       </article>
 
-      <article class="answer-card">
-        <div class="question-meta"><span class="question-number">Հարց 8</span></div>
+      <article class="answer-card glass-panel">
+        <span class="question-badge">Հարց 8</span>
         <h2 class="question-title">Ո՞ր գրքում են հավաքվել ու մեզ հասել 5-րդ դարից սկսած հայ եկեղեցու հոգևոր երգերը։</h2>
-        <div class="correct-answer-box">
-          <span class="correct-badge">Ճիշտ պատասխան</span>
-          <p class="correct-answer-text">Շարակնոցում։</p>
+        <div class="glass-answer-box">
+          <span class="answer-tag">Ճիշտ պատասխան</span>
+          <p class="answer-main">Շարակնոցում։</p>
         </div>
-        <div>
-          <h3 class="explanation-label">Ընդարձակ բացատրություն</h3>
-          <p class="explanation-text">«Շարակնոցը» Հայ Առաքելական Եկեղեցու հոգևոր երգերի՝ շարականների պաշտոնական ժողովածուն է։ Այն դարերի ընթացքում համալրվել է տարբեր հեղինակների (Մեսրոպ Մաշտոց, Սահակ Պարթև, Մովսես Խորենացի, Կոմիտաս Աղցեցի, Ներսես Շնորհալի և այլք) ստեղծագործություններով և դարձել հայ միջնադարյան մշակույթի անգնահատելի գանձարան։</p>
-        </div>
+        <h3 class="explanation-title">Ընդարձակ բացատրություն</h3>
+        <p class="explanation-body">«Շարակնոցը» Հայ Առաքելական Եկեղեցու հոգևոր երգերի՝ շարականների պաշտոնական ժողովածուն է։ Այն դարերի ընթացքում համալրվել է տարբեր հեղինակների (Մեսրոպ Մաշտոց, Սահակ Պարթև, Մովսես Խորենացի, Կոմիտաս Աղցեցի, Ներսես Շնորհալի և այլք) ստեղծագործություններով և դարձել հայ միջնադարյան մշակույթի անգնահատելի գանձարան։</p>
       </article>
 
-      <article class="answer-card">
-        <div class="question-meta"><span class="question-number">Հարց 9</span></div>
+      <article class="answer-card glass-panel">
+        <span class="question-badge">Հարց 9</span>
         <h2 class="question-title">Մինչև 5-րդ դարը (մինչև գրերի գյուտը) ո՞ր լեզուներով էին կատարվում քրիստոնեական պատարագներն ու երգերը Հայաստանում։</h2>
-        <div class="correct-answer-box">
-          <span class="correct-badge">Ճիշտ պատասխան</span>
-          <p class="correct-answer-text">Հունարեն և ասորերեն։</p>
+        <div class="glass-answer-box">
+          <span class="answer-tag">Ճիշտ պատասխան</span>
+          <p class="answer-main">Հունարեն և ասորերեն։</p>
         </div>
-        <div>
-          <h3 class="explanation-label">Ընդարձակ բացատրություն</h3>
-          <p class="explanation-text">301 թվականին քրիստոնեությունը պետական կրոն ընդունելուց հետո, քանի դեռ հայերեն գիր չկար, եկեղեցիներում Աստվածաշունչը կարդում էին և հոգևոր երգերը երգում հունարենով ու ասորերենով, ապա բանավոր թարգմանում ժողովրդին։ 405 թ. գրերի գյուտը վերջ դրեց դրան՝ ծնունդ տալով մայրենի հոգևոր երաժշտությանը։</p>
-        </div>
+        <h3 class="explanation-title">Ընդարձակ բացատրություն</h3>
+        <p class="explanation-body">301 թվականին քրիստոնեությունը պետական կրոն ընդունելուց հետո, քանի դեռ հայերեն գիր չկար, եկեղեցիներում Աստվածաշունչը կարդում էին և հոգևոր երգերը երգում հունարենով ու ասորերենով, ապա բանավոր թարգմանում ժողովրդին։ 405 թ. գրերի գյուտը վերջ դրեց դրան՝ ծնունդ տալով մայրենի հոգևոր երաժշտությանը։</p>
       </article>
 
-      <article class="answer-card">
-        <div class="question-meta"><span class="question-number">Հարց 10</span></div>
+      <article class="answer-card glass-panel">
+        <span class="question-badge">Հարց 10</span>
         <h2 class="question-title">Ինչպե՞ս է կոչվում առանց գործիքային նվագակցության կատարվող եկեղեցական երգեցողությունը, որը բնորոշ էր 5-րդ դարի հայ երաժշտությանը։</h2>
-        <div class="correct-answer-box">
-          <span class="correct-badge">Ճիշտ պատասխան</span>
-          <p class="correct-answer-text">Ա կապելլա (A cappella)։</p>
+        <div class="glass-answer-box">
+          <span class="answer-tag">Ճիշտ պատասխան</span>
+          <p class="answer-main">Ա կապելլա (A cappella)։</p>
         </div>
-        <div>
-          <h3 class="explanation-label">Ընդարձակ բացատրություն</h3>
-          <p class="explanation-text">«Ա կապելլա» տերմինը բառացի նշանակում է «եկեղեցական ոճով» կամ «մատուռի ոճով»։ Այն բնորոշում է բացառապես վոկալ՝ առանց նվագակցության երգեցողությունը, որը դարեր շարունակ պահպանվել է հայ հոգևոր երաժշտության մեջ՝ ապահովելով երգեցողության մաքրությունն ու աղոթական խորությունը։</p>
-        </div>
+        <h3 class="explanation-title">Ընդարձակ բացատրություն</h3>
+        <p class="explanation-body">«Ա կապելլա» տերմինը բառացի նշանակում է «եկեղեցական ոճով» կամ «մատուռի ոճով»։ Այն բնորոշում է բացառապես վոկալ՝ առանց նվագակցության երգեցողությունը, որը դարեր շարունակ պահպանվել է հայ հոգևոր երաժշտության մեջ՝ ապահովելով երգեցողության մաքրությունն ու աղոթական խորությունը։</p>
       </article>
     </main>
 
-    <footer class="page-footer">
-      <p><strong>5-րդ դարի հայ քրիստոնեական երաժշտություն և տաղեր</strong> • Ուսումնական ուղեցույց</p>
+    <footer class="page-footer glass-panel">
+      <strong>5-րդ դարի հայ քրիստոնեական երաժշտություն և տաղեր</strong> • iOS Glass Edition
     </footer>
   </div>
 </body>
-  </html>
+        </html>
+    
   
